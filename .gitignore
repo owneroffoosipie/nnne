@@ -1,0 +1,7 @@
+node_modules/
+.next/
+out/
+*.log
+logs/
+.DS_Store
+deploy.zip

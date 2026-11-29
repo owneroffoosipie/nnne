@@ -1,0 +1,22 @@
+CREATE TABLE IF NOT EXISTS market_gtt_orders (
+  id INT UNSIGNED NOT NULL AUTO_INCREMENT PRIMARY KEY,
+  user_id INT UNSIGNED NOT NULL,
+  market VARCHAR(32) NOT NULL COMMENT 'crypto|forex|comex|indices|stocks|us_stocks',
+  instrument_id INT UNSIGNED NOT NULL,
+  instrument_token VARCHAR(64) NOT NULL,
+  display_name VARCHAR(255) NOT NULL,
+  symbol VARCHAR(64) NULL,
+  side ENUM('BUY','SELL') NOT NULL,
+  trigger_price DECIMAL(18, 8) NULL COMMENT 'BUY limit or SELL take-profit',
+  stop_loss_price DECIMAL(18, 8) NULL COMMENT 'SELL stop-loss only',
+  lots DECIMAL(18, 8) NOT NULL,
+  lot_size DECIMAL(18, 8) NOT NULL DEFAULT 1,
+  brokerage DECIMAL(14, 2) NOT NULL DEFAULT 0,
+  total_amount DECIMAL(14, 2) NOT NULL DEFAULT 0,
+  status ENUM('pending','triggered','cancelled') NOT NULL DEFAULT 'pending',
+  created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  updated_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+  KEY idx_market_gtt_user_status (user_id, status),
+  KEY idx_market_gtt_status (status),
+  KEY idx_market_gtt_market_inst (market, instrument_id)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;

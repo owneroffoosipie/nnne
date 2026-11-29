@@ -1,0 +1,300 @@
+================================================================================
+PAPER X TRADE - PAYMENT GATEWAY API DOCUMENTATION
+================================================================================
+Base URL: https://codydeveloper.xyz
+
+This gateway handles Razorpay payments for Paper x trade Pro Plan subscriptions.
+Your app generates the order_id and passes it to this gateway.
+
+
+================================================================================
+1. START PAYMENT (Redirect user to payment page)
+================================================================================
+
+Send the user to the payment page with order_id and optional customer details.
+
+URL (GET):
+----------
+https://codydeveloper.xyz/index.php?order_id=YOUR_ORDER_ID
+
+With optional prefill data for Razorpay:
+https://codydeveloper.xyz/index.php?order_id=YOUR_ORDER_ID&name=John&email=john@example.com&mobile=9876543210
+
+
+Parameters:
+-----------
+| Parameter  | Required | Description                              |
+|------------|----------|------------------------------------------|
+| order_id   | YES      | Unique order ID from your app            |
+| name       | No       | Customer name (prefills Razorpay)        |
+| email      | No       | Customer email (prefills Razorpay)       |
+| mobile     | No       | Customer phone (prefills Razorpay)       |
+
+
+Example (PHP redirect):
+-----------------------
+$orderId = "7834298";
+$url = "https://codydeveloper.xyz/index.php?order_id=" . urlencode($orderId);
+header("Location: " . $url);
+exit;
+
+
+Example (JavaScript redirect):
+------------------------------
+window.location.href = "https://codydeveloper.xyz/index.php?order_id=" + orderId;
+
+
+What happens:
+-------------
+1. User sees payment page with plan amount
+2. Razorpay checkout opens automatically
+3. After successful payment, user is redirected to your success_url (set in config.php)
+4. success_url receives: ?order_id=YOUR_ORDER_ID
+
+
+================================================================================
+2. CHECK PAYMENT STATUS (API)
+================================================================================
+
+Use this API from your app to verify if payment is completed for an order_id.
+
+Endpoint:
+---------
+GET  https://codydeveloper.xyz/api/status.php?order_id=YOUR_ORDER_ID
+POST https://codydeveloper.xyz/api/status.php
+
+
+Method 1 - GET (recommended):
+-----------------------------
+Request:
+  GET /api/status.php?order_id=7834298
+
+cURL example:
+  curl "https://codydeveloper.xyz/api/status.php?order_id=7834298"
+
+
+Method 2 - POST (JSON):
+-----------------------
+Request:
+  POST /api/status.php
+  Content-Type: application/json
+
+  {
+    "order_id": "7834298"
+  }
+
+cURL example:
+  curl -X POST "https://codydeveloper.xyz/api/status.php" \
+    -H "Content-Type: application/json" \
+    -d '{"order_id":"7834298"}'
+
+
+PHP example:
+------------
+$orderId = "7834298";
+$url = "https://codydeveloper.xyz/api/status.php?order_id=" . urlencode($orderId);
+$response = file_get_contents($url);
+$data = json_decode($response, true);
+
+if ($data['success'] && $data['is_paid']) {
+    // Payment completed - activate subscription
+}
+
+
+JavaScript example:
+-------------------
+fetch("https://codydeveloper.xyz/api/status.php?order_id=7834298")
+  .then(res => res.json())
+  .then(data => {
+    if (data.success && data.is_paid) {
+      console.log("Payment successful");
+    }
+  });
+
+
+================================================================================
+3. STATUS API - RESPONSES
+================================================================================
+
+SUCCESS - Payment found (HTTP 200):
+-----------------------------------
+{
+  "success": true,
+  "order_id": "7834298",
+  "status": "paid",
+  "is_paid": true,
+  "amount": 49900,
+  "currency": "INR",
+  "amount_formatted": "₹499.00",
+  "razorpay_order_id": "order_Nxxxxxxxxxxxx",
+  "razorpay_payment_id": "pay_Nxxxxxxxxxxxx",
+  "customer_email": "john@example.com",
+  "customer_phone": "9876543210",
+  "paid_at": "2026-06-07 16:30:00",
+  "created_at": "2026-06-07 16:28:00",
+  "updated_at": "2026-06-07 16:30:00"
+}
+
+
+SUCCESS - Payment pending (HTTP 200):
+-------------------------------------
+{
+  "success": true,
+  "order_id": "7834298",
+  "status": "pending",
+  "is_paid": false,
+  "amount": 49900,
+  "currency": "INR",
+  "amount_formatted": "₹499.00",
+  "razorpay_order_id": "order_Nxxxxxxxxxxxx",
+  "razorpay_payment_id": null,
+  "customer_email": null,
+  "customer_phone": null,
+  "paid_at": null,
+  "created_at": "2026-06-07 16:28:00",
+  "updated_at": "2026-06-07 16:28:00"
+}
+
+
+SUCCESS - Payment failed (HTTP 200):
+--------------------------------------
+{
+  "success": true,
+  "order_id": "7834298",
+  "status": "failed",
+  "is_paid": false,
+  ...
+}
+
+
+NOT FOUND (HTTP 404):
+---------------------
+{
+  "success": false,
+  "order_id": "7834298",
+  "status": "not_found",
+  "is_paid": false,
+  "message": "No payment record found for this order ID"
+}
+
+
+BAD REQUEST (HTTP 400):
+-----------------------
+{
+  "success": false,
+  "message": "order_id is required"
+}
+
+
+SERVER ERROR (HTTP 500):
+------------------------
+{
+  "success": false,
+  "message": "Unable to check payment status"
+}
+
+
+Status values:
+--------------
+| status     | is_paid | Meaning                                    |
+|------------|---------|--------------------------------------------|
+| pending    | false   | Payment started but not completed yet      |
+| paid       | true    | Payment successful                         |
+| failed     | false   | Payment failed or verification failed      |
+| not_found  | false   | No record exists (user never opened pay)   |
+
+
+================================================================================
+4. VERIFY PAYMENT (Internal - used by payment page)
+================================================================================
+
+This endpoint is called automatically by the payment page after Razorpay
+checkout. Your app does NOT need to call this directly.
+
+Endpoint:
+  POST https://codydeveloper.xyz/api/verify.php
+
+Request body:
+{
+  "order_id": "7834298",
+  "razorpay_order_id": "order_Nxxxxxxxxxxxx",
+  "razorpay_payment_id": "pay_Nxxxxxxxxxxxx",
+  "razorpay_signature": "signature_from_razorpay"
+}
+
+Success response (HTTP 200):
+{
+  "success": true,
+  "redirect_url": "https://yourapp.com/payment-success?order_id=7834298"
+}
+
+Failed response (HTTP 400):
+{
+  "success": false,
+  "message": "Payment verification failed"
+}
+
+
+================================================================================
+5. RECOMMENDED INTEGRATION FLOW
+================================================================================
+
+Step 1: Your app creates an order
+  - Generate unique order_id (e.g. "7834298")
+  - Save order in your database as "unpaid"
+
+Step 2: Redirect user to payment page
+  - https://codydeveloper.xyz/index.php?order_id=7834298
+
+Step 3: User completes Razorpay payment
+  - Gateway verifies payment automatically
+  - User redirected to your success_url?order_id=7834298
+
+Step 4: Your app confirms payment (choose one or both)
+  A) On success page load, call status API:
+     GET /api/status.php?order_id=7834298
+     If is_paid == true, activate subscription
+
+  B) Poll status API if user returns before redirect:
+     Check every few seconds until is_paid is true or timeout
+
+
+================================================================================
+6. WEBHOOK (Optional backup)
+================================================================================
+
+Razorpay webhook URL (configure in Razorpay Dashboard):
+  https://codydeveloper.xyz/webhook.php
+
+Events: payment.captured, payment.failed
+
+Webhook updates payment status even if user closes browser.
+Your app should still use status API as primary check.
+
+
+================================================================================
+7. PAYMENT AMOUNT
+================================================================================
+
+Amount is set in config.php (in paise).
+  49900 = Rs 499.00
+
+All orders use the same configured amount.
+
+
+================================================================================
+8. QUICK REFERENCE
+================================================================================
+
+Payment page:
+  GET /index.php?order_id={id}
+
+Check status:
+  GET /api/status.php?order_id={id}
+
+Legacy payment URL (redirects to index):
+  GET /pay.php?order_id={id}
+
+Key field to check: is_paid (true = payment successful)
+
+================================================================================

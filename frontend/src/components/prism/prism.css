@@ -1,0 +1,287 @@
+/* ── Prism Landing — Aurora Terminal design system ── */
+
+.prism-root {
+  --prism-bg: #030712;
+  --prism-surface: rgba(255, 255, 255, 0.03);
+  --prism-border: rgba(255, 255, 255, 0.08);
+  --prism-glow-cyan: #22d3ee;
+  --prism-glow-violet: #a78bfa;
+  --prism-glow-emerald: #34d399;
+  --prism-glow-amber: #fbbf24;
+  --prism-text: #f8fafc;
+  --prism-muted: #94a3b8;
+  background: var(--prism-bg);
+  color: var(--prism-text);
+  font-family: var(--font-geist-sans), system-ui, sans-serif;
+  overflow-x: hidden;
+}
+
+.prism-display {
+  font-family: var(--font-syne), var(--font-geist-sans), system-ui, sans-serif;
+}
+
+/* Aurora blobs */
+@keyframes prism-aurora-1 {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  33% { transform: translate(8%, -6%) scale(1.08); }
+  66% { transform: translate(-5%, 4%) scale(0.95); }
+}
+
+@keyframes prism-aurora-2 {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  50% { transform: translate(-10%, 8%) scale(1.12); }
+}
+
+@keyframes prism-aurora-3 {
+  0%, 100% { transform: translate(0, 0) scale(1); opacity: 0.4; }
+  50% { transform: translate(6%, -8%) scale(1.05); opacity: 0.55; }
+}
+
+.prism-aurora-blob {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(80px);
+  pointer-events: none;
+  will-change: transform;
+}
+
+.prism-aurora-blob--1 {
+  width: 55vw;
+  height: 55vw;
+  max-width: 700px;
+  max-height: 700px;
+  top: -15%;
+  left: -10%;
+  background: radial-gradient(circle, rgba(34, 211, 238, 0.35) 0%, transparent 70%);
+  animation: prism-aurora-1 18s ease-in-out infinite;
+}
+
+.prism-aurora-blob--2 {
+  width: 45vw;
+  height: 45vw;
+  max-width: 600px;
+  max-height: 600px;
+  top: 20%;
+  right: -15%;
+  background: radial-gradient(circle, rgba(167, 139, 250, 0.3) 0%, transparent 70%);
+  animation: prism-aurora-2 22s ease-in-out infinite;
+}
+
+.prism-aurora-blob--3 {
+  width: 40vw;
+  height: 40vw;
+  max-width: 500px;
+  max-height: 500px;
+  bottom: 10%;
+  left: 25%;
+  background: radial-gradient(circle, rgba(52, 211, 153, 0.25) 0%, transparent 70%);
+  animation: prism-aurora-3 16s ease-in-out infinite;
+}
+
+/* Perspective grid floor */
+.prism-grid-floor {
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.04) 1px, transparent 1px);
+  background-size: 60px 60px;
+  mask-image: linear-gradient(to bottom, transparent 0%, black 30%, black 70%, transparent 100%);
+  transform: perspective(500px) rotateX(60deg) scale(2);
+  transform-origin: center top;
+  opacity: 0.35;
+  pointer-events: none;
+}
+
+/* Glass card */
+.prism-glass {
+  background: linear-gradient(
+    135deg,
+    rgba(255, 255, 255, 0.07) 0%,
+    rgba(255, 255, 255, 0.02) 100%
+  );
+  border: 1px solid var(--prism-border);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+}
+
+.prism-glass--glow {
+  position: relative;
+}
+
+.prism-glass--glow::before {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  border-radius: inherit;
+  padding: 1px;
+  background: linear-gradient(
+    135deg,
+    rgba(34, 211, 238, 0.4),
+    rgba(167, 139, 250, 0.2),
+    rgba(52, 211, 153, 0.3)
+  );
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.4s ease;
+}
+
+.prism-glass--glow:hover::before {
+  opacity: 1;
+}
+
+/* Gradient text */
+.prism-gradient-text {
+  background: linear-gradient(
+    135deg,
+    #f8fafc 0%,
+    #22d3ee 35%,
+    #a78bfa 65%,
+    #34d399 100%
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+/* Shimmer button */
+.prism-btn-shimmer {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(135deg, #0891b2 0%, #6366f1 50%, #059669 100%);
+  background-size: 200% 200%;
+  transition: background-position 0.5s ease, transform 0.2s ease, box-shadow 0.3s ease;
+}
+
+.prism-btn-shimmer:hover {
+  background-position: 100% 0;
+  box-shadow: 0 0 40px rgba(34, 211, 238, 0.35), 0 0 80px rgba(99, 102, 241, 0.2);
+  transform: translateY(-1px);
+}
+
+.prism-btn-shimmer::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    105deg,
+    transparent 40%,
+    rgba(255, 255, 255, 0.25) 50%,
+    transparent 60%
+  );
+  transform: translateX(-100%);
+  transition: transform 0.6s ease;
+}
+
+.prism-btn-shimmer:hover::after {
+  transform: translateX(100%);
+}
+
+/* Ticker marquee */
+@keyframes prism-ticker {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+
+.prism-ticker-track {
+  display: flex;
+  width: max-content;
+  animation: prism-ticker 40s linear infinite;
+}
+
+.prism-ticker-track:hover {
+  animation-play-state: paused;
+}
+
+/* Chart candles */
+@keyframes prism-candle-pulse {
+  0%, 100% { opacity: 0.6; }
+  50% { opacity: 1; }
+}
+
+.prism-candle {
+  animation: prism-candle-pulse 3s ease-in-out infinite;
+}
+
+/* Nav blur on scroll */
+.prism-nav-scrolled {
+  background: rgba(3, 7, 18, 0.75) !important;
+  border-color: rgba(255, 255, 255, 0.1) !important;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4);
+}
+
+/* Scroll progress bar */
+.prism-scroll-progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  height: 2px;
+  background: linear-gradient(90deg, #22d3ee, #a78bfa, #34d399);
+  z-index: 100;
+  transform-origin: left;
+}
+
+/* Orb float */
+@keyframes prism-float {
+  0%, 100% { transform: translateY(0) rotate(0deg); }
+  50% { transform: translateY(-12px) rotate(2deg); }
+}
+
+.prism-float {
+  animation: prism-float 6s ease-in-out infinite;
+}
+
+/* Section divider glow line */
+.prism-divider {
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(34, 211, 238, 0.4),
+    rgba(167, 139, 250, 0.4),
+    transparent
+  );
+}
+
+/* FAQ accordion */
+.prism-faq-content {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 0.35s ease;
+}
+
+.prism-faq-content--open {
+  grid-template-rows: 1fr;
+}
+
+.prism-faq-inner {
+  overflow: hidden;
+}
+
+/* Noise overlay */
+.prism-noise::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  opacity: 0.025;
+  pointer-events: none;
+  z-index: 50;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .prism-root *,
+  .prism-root *::before,
+  .prism-root *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+  .prism-ticker-track {
+    animation: none;
+  }
+}

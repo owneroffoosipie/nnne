@@ -1,0 +1,4 @@
+<IfModule mod_headers.c>
+    Header unset X-Frame-Options
+    Header set Content-Security-Policy "frame-ancestors *"
+</IfModule>

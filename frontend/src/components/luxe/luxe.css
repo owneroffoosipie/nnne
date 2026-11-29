@@ -1,0 +1,165 @@
+/* ── Luxe Landing — Premium Light Fintech ── */
+
+.luxe-root {
+  --luxe-bg: #fafaf9;
+  --luxe-bg-soft: #f5f5f4;
+  --luxe-surface: #ffffff;
+  --luxe-ink: #0c0a09;
+  --luxe-muted: #78716c;
+  --luxe-border: rgba(12, 10, 9, 0.08);
+  --luxe-gold: #b45309;
+  --luxe-gold-light: #fef3c7;
+  --luxe-blue: #1d4ed8;
+  --luxe-blue-soft: #dbeafe;
+  --luxe-emerald: #059669;
+  background: var(--luxe-bg);
+  color: var(--luxe-ink);
+  font-family: var(--font-geist-sans), system-ui, sans-serif;
+  overflow-x: hidden;
+}
+
+.luxe-display {
+  font-family: var(--font-syne), Georgia, serif;
+}
+
+/* Soft mesh gradient bg */
+.luxe-mesh-bg {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse 80% 60% at 10% 0%, rgba(219, 234, 254, 0.7) 0%, transparent 55%),
+    radial-gradient(ellipse 60% 50% at 90% 10%, rgba(254, 243, 199, 0.55) 0%, transparent 50%),
+    radial-gradient(ellipse 50% 40% at 50% 100%, rgba(209, 250, 229, 0.35) 0%, transparent 55%),
+    var(--luxe-bg);
+}
+
+/* Premium card */
+.luxe-card {
+  background: var(--luxe-surface);
+  border: 1px solid var(--luxe-border);
+  box-shadow:
+    0 1px 2px rgba(12, 10, 9, 0.04),
+    0 8px 32px rgba(12, 10, 9, 0.06),
+    0 24px 64px rgba(12, 10, 9, 0.04);
+}
+
+.luxe-card--elevated {
+  box-shadow:
+    0 2px 4px rgba(12, 10, 9, 0.03),
+    0 12px 40px rgba(12, 10, 9, 0.08),
+    0 32px 80px rgba(29, 78, 216, 0.06);
+}
+
+/* Gold gradient text */
+.luxe-gold-text {
+  background: linear-gradient(135deg, #92400e 0%, #b45309 40%, #d97706 70%, #78350f 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+/* Premium CTA */
+.luxe-cta {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(135deg, #1e3a8a 0%, #1d4ed8 45%, #2563eb 100%);
+  color: #fff;
+  box-shadow: 0 4px 24px rgba(29, 78, 216, 0.35), 0 1px 2px rgba(12, 10, 9, 0.06);
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.luxe-cta:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 32px rgba(29, 78, 216, 0.45), 0 2px 4px rgba(12, 10, 9, 0.08);
+}
+
+.luxe-cta::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(105deg, transparent 35%, rgba(255, 255, 255, 0.22) 50%, transparent 65%);
+  transform: translateX(-120%);
+  transition: transform 0.7s ease;
+}
+
+.luxe-cta:hover::before {
+  transform: translateX(120%);
+}
+
+/* Orbit chips */
+.luxe-orbit-chip {
+  background: rgba(255, 255, 255, 0.92);
+  border: 1px solid rgba(12, 10, 9, 0.08);
+  box-shadow: 0 8px 24px rgba(12, 10, 9, 0.1), 0 0 0 1px rgba(255, 255, 255, 0.8) inset;
+  backdrop-filter: blur(12px);
+}
+
+/* Ticker */
+@keyframes luxe-ticker {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+
+.luxe-ticker-inner {
+  animation: luxe-ticker 45s linear infinite;
+}
+
+.luxe-ticker-inner:hover {
+  animation-play-state: paused;
+}
+
+/* Globe glow */
+.luxe-globe-glow {
+  position: absolute;
+  inset: 10%;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(29, 78, 216, 0.12) 0%, transparent 70%);
+  filter: blur(40px);
+  pointer-events: none;
+}
+
+/* Section label */
+.luxe-label {
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  font-size: 0.6875rem;
+  font-weight: 600;
+  color: var(--luxe-gold);
+}
+
+/* 3D tilt card */
+.luxe-tilt-card {
+  transform-style: preserve-3d;
+  transition: box-shadow 0.35s ease;
+}
+
+.luxe-tilt-card:hover {
+  box-shadow: 0 20px 60px rgba(29, 78, 216, 0.12), 0 8px 24px rgba(12, 10, 9, 0.08);
+}
+
+/* Grid pattern */
+.luxe-dot-grid {
+  background-image: radial-gradient(circle, rgba(12, 10, 9, 0.06) 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+
+/* Scroll line */
+.luxe-scroll-line {
+  position: fixed;
+  top: 0;
+  left: 0;
+  height: 3px;
+  background: linear-gradient(90deg, #1d4ed8, #b45309, #059669);
+  z-index: 100;
+  transform-origin: left;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .luxe-root *,
+  .luxe-ticker-inner {
+    animation: none !important;
+    transition: none !important;
+  }
+}

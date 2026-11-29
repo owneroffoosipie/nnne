@@ -1,0 +1,11 @@
+ALTER TABLE option_instrument_expires ADD COLUMN future_token VARCHAR(50) DEFAULT NULL;
+
+ALTER TABLE option_positions 
+  MODIFY COLUMN option_type ENUM('CE', 'PE', 'FUT') NOT NULL,
+  MODIFY COLUMN strike_id INT UNSIGNED DEFAULT NULL,
+  MODIFY COLUMN strike_price DECIMAL(15,2) DEFAULT NULL;
+
+ALTER TABLE option_gtt_orders 
+  MODIFY COLUMN option_type ENUM('CE', 'PE', 'FUT') NOT NULL,
+  MODIFY COLUMN strike_id INT UNSIGNED DEFAULT NULL,
+  MODIFY COLUMN strike_price DECIMAL(15,2) DEFAULT NULL;

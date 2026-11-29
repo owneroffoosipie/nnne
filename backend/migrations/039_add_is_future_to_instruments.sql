@@ -1,0 +1,1 @@
+ALTER TABLE option_instruments ADD COLUMN is_future TINYINT(1) NOT NULL DEFAULT 0;

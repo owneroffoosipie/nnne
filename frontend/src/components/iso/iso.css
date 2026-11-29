@@ -1,0 +1,165 @@
+/* Isometric landing — teal / coral / gold light theme */
+
+.iso-root {
+  --iso-bg: hsl(210 20% 98%);
+  --iso-fg: hsl(220 26% 14%);
+  --iso-muted: hsl(220 10% 40%);
+  --iso-border: hsl(210 20% 90%);
+  --iso-card: hsl(0 0% 100%);
+  --iso-teal: hsl(174 62% 56%);
+  --iso-coral: hsl(355 70% 78%);
+  --iso-gold: hsl(48 93% 66%);
+  --iso-muted-bg: hsl(210 20% 94%);
+  background: var(--iso-bg);
+  color: var(--iso-fg);
+  font-family: var(--font-geist-sans), system-ui, sans-serif;
+}
+
+.iso-display {
+  font-family: var(--font-syne), var(--font-geist-sans), system-ui, sans-serif;
+}
+
+.iso-container {
+  width: 100%;
+  max-width: 72rem;
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: 1.5rem;
+  padding-right: 1.5rem;
+}
+
+@media (min-width: 1024px) {
+  .iso-container {
+    padding-left: 3rem;
+    padding-right: 3rem;
+  }
+}
+
+/* Color utilities */
+.iso-text-teal { color: var(--iso-teal); }
+.iso-text-coral { color: var(--iso-coral); }
+.iso-text-gold { color: var(--iso-gold); }
+.iso-text-muted { color: var(--iso-muted); }
+.iso-text-fg { color: var(--iso-fg); }
+.iso-text-on-dark { color: var(--iso-bg); }
+
+.iso-bg-teal { background-color: var(--iso-teal); }
+.iso-bg-coral { background-color: var(--iso-coral); }
+.iso-bg-gold { background-color: var(--iso-gold); }
+.iso-bg-fg { background-color: var(--iso-fg); }
+.iso-bg-card { background-color: var(--iso-card); }
+.iso-bg-muted { background-color: var(--iso-muted-bg); }
+
+.iso-bg-teal-10 { background-color: hsl(174 62% 56% / 0.1); }
+.iso-bg-coral-10 { background-color: hsl(355 70% 78% / 0.1); }
+.iso-bg-gold-10 { background-color: hsl(48 93% 66% / 0.1); }
+.iso-bg-teal-20 { background-color: hsl(174 62% 56% / 0.2); }
+.iso-bg-coral-20 { background-color: hsl(355 70% 78% / 0.2); }
+
+.iso-border-teal-20 { border-color: hsl(174 62% 56% / 0.2); }
+.iso-border-coral-20 { border-color: hsl(355 70% 78% / 0.2); }
+.iso-border-gold-20 { border-color: hsl(48 93% 66% / 0.2); }
+.iso-border-default { border-color: var(--iso-border); }
+
+.iso-gradient-teal {
+  background: linear-gradient(to right, var(--iso-teal), hsl(187 85% 55%));
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.iso-btn-dark {
+  background: var(--iso-fg);
+  color: var(--iso-bg);
+  box-shadow: 0 4px 24px hsl(220 26% 14% / 0.1);
+  transition: all 0.25s ease;
+}
+.iso-btn-dark:hover {
+  background: hsl(220 26% 20%);
+  box-shadow: 0 8px 32px hsl(220 26% 14% / 0.15);
+}
+
+.iso-btn-outline {
+  border: 1px solid var(--iso-border);
+  background: transparent;
+  color: var(--iso-fg);
+  transition: all 0.25s ease;
+}
+.iso-btn-outline:hover {
+  background: var(--iso-muted-bg);
+  border-color: hsl(174 62% 56% / 0.3);
+}
+
+.iso-btn-teal {
+  background: var(--iso-teal);
+  color: var(--iso-fg);
+}
+
+.iso-card {
+  background: var(--iso-card);
+  border: 1px solid var(--iso-border);
+  border-radius: 1rem;
+}
+
+.iso-dotted-hero {
+  background:
+    radial-gradient(ellipse at 50% 50%, transparent 0%, var(--iso-bg) 70%),
+    radial-gradient(circle, hsl(226 23% 88% / 0.08) 0.5px, transparent 0.5px);
+  background-size: 100% 100%, 40px 40px;
+}
+
+.iso-stat-card {
+  background: hsl(0 0% 100% / 0.8);
+  backdrop-filter: blur(8px);
+  border: 1px solid hsl(210 20% 90% / 0.5);
+  border-radius: 0.75rem;
+  box-shadow: 0 8px 32px hsl(220 26% 14% / 0.05);
+}
+
+.text-balance {
+  text-wrap: balance;
+}
+
+.iso-globe-wrap {
+  width: 100%;
+  height: 100%;
+  min-height: 360px;
+}
+
+.iso-globe-wrap canvas {
+  width: 100% !important;
+  height: 100% !important;
+  display: block;
+}
+
+.iso-globe-glow {
+  position: absolute;
+  inset: 5%;
+  border-radius: 50%;
+  background: radial-gradient(circle, hsl(174 62% 56% / 0.18) 0%, transparent 68%);
+  filter: blur(48px);
+  pointer-events: none;
+}
+
+.iso-hero-visual {
+  position: relative;
+  width: 100%;
+  max-width: 620px;
+  aspect-ratio: 1;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+@media (min-width: 1024px) {
+  .iso-hero-visual {
+    max-width: none;
+    margin-right: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .iso-root * {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}

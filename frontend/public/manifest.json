@@ -1,0 +1,33 @@
+{
+  "name": "Trading Platform",
+  "short_name": "Trading",
+  "description": "Stocks, F&O, MCX, crypto, forex, and US stocks on one platform.",
+  "start_url": "/dashboard/watchlist",
+  "scope": "/",
+  "id": "/",
+  "display": "standalone",
+  "display_override": ["standalone", "browser"],
+  "background_color": "#F7F8FA",
+  "theme_color": "#F7F8FA",
+  "orientation": "portrait-primary",
+  "icons": [
+    {
+      "src": "/icon/192",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icon/512",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icon/512?maskable=1",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}

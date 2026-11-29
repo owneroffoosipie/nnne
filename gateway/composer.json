@@ -1,0 +1,13 @@
+{
+    "name": "gateway/payment-page",
+    "description": "Razorpay payment gateway page",
+    "require": {
+        "php": ">=8.0",
+        "razorpay/razorpay": "^2.9"
+    },
+    "autoload": {
+        "psr-4": {
+            "Gateway\\": "src/"
+        }
+    }
+}

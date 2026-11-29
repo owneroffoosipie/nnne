@@ -1,0 +1,22 @@
+{
+  "name": "options-trading-platform",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "install:all": "npm install && cd backend && npm install && cd ../frontend && npm install",
+    "sync-env": "node scripts/sync-env.js",
+    "check-db": "bash scripts/check-db.sh",
+    "db:cli": "bash scripts/mysql-cli.sh",
+    "db:empty": "bash scripts/empty-db.sh",
+    "dev:backend": "node --env-file=.env backend/src/index.js",
+    "backend:start": "bash scripts/start-backend.sh",
+    "backend:stop": "bash scripts/stop-backend.sh",
+    "dev:all": "bash scripts/dev-all.sh",
+    "dev:frontend": "npm run sync-env && cd frontend && npm run dev",
+    "dev": "npm run dev:all",
+    "start:backend": "node --env-file=.env backend/src/index.js",
+    "build:frontend": "npm run sync-env && cd frontend && npm run build",
+    "start:frontend": "npm run sync-env && cd frontend && npm run start"
+  }
+}
